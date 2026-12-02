@@ -1567,6 +1567,219 @@ nav [aria-current] {
   border-radius: 0;
   object-fit: contain;
 }
+
+/* Work conditions are progressive: a few chips, then optional details. */
+.work-glance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 0;
+}
+.work-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 5px 7px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.work-chip-shift {
+  color: var(--muted);
+  background: transparent;
+  padding-left: 0;
+}
+.effort-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+}
+.effort-light {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.effort-moderate {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 3px 0 0 -1px var(--accent);
+  margin-right: 2px;
+}
+.effort-high {
+  background: #bc7437;
+  border-color: #bc7437;
+  box-shadow: 3px 0 0 -1px #bc7437;
+  margin-right: 2px;
+}
+.dark .effort-high {
+  background: #e6b17e;
+  border-color: #e6b17e;
+  box-shadow: 3px 0 0 -1px #e6b17e;
+}
+.work-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.work-heading h2 {
+  margin: 0;
+  max-width: 390px;
+}
+.work-count {
+  color: var(--muted);
+  background: var(--soft);
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.work-intro {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 16px 0;
+}
+.work-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  overflow: hidden;
+}
+.work-metrics > div {
+  background: var(--paper);
+  padding: 14px;
+}
+.work-metrics dt,
+.work-context dt,
+.work-extra dt {
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+.work-metrics dd {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.65;
+  margin: 0;
+}
+.work-context {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.work-context > div {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+.work-context dt {
+  margin: 0;
+}
+.work-context dd,
+.work-extra dd {
+  color: var(--ink);
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.work-more {
+  margin-top: 18px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.work-more summary {
+  padding: 13px 15px;
+  color: var(--accent);
+  font-size: 12px;
+}
+.work-more[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+.work-extra {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 17px;
+}
+.work-questions {
+  margin-bottom: 20px;
+}
+.work-questions ul {
+  margin: 16px;
+  padding-left: 17px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.work-preferences {
+  padding: 0;
+  background: var(--soft);
+  border-color: var(--line);
+}
+.work-preferences summary {
+  padding: 15px;
+  color: var(--ink);
+  font-size: 12px;
+}
+.work-preferences summary > span {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 400;
+  margin-left: 5px;
+}
+.work-preferences > .form-grid {
+  padding: 4px 16px 16px;
+  gap: 15px;
+}
+.preference-hint {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.7;
+  margin: 0;
+}
+@media (max-width: 1000px) {
+  .work-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .work-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work-heading h2 {
+    font-size: 23px;
+  }
+  .work-context > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .work-extra {
+    gap: 15px;
+    padding: 15px;
+  }
+  .work-chip {
+    font-size: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .work-extra {
+    grid-template-columns: 1fr;
+  }
+}
 .country-card h3 {
   font-size: 17px;
   letter-spacing: -0.025em;

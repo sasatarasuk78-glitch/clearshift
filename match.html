@@ -134,7 +134,36 @@
           ><label class="check full"
             ><input type="checkbox" name="housing"> Потрібна відома вартість
             житла</label
-          ><button class="button primary full">
+          >
+          <details class="work-preferences full">
+            <summary>Комфорт на роботі <span>необов’язково</span></summary>
+            <div class="form-grid">
+              <label
+                >Допустиме навантаження<select name="maxEffort">
+                  <option value="">Без обмежень</option>
+                  <option value="light">Лише легке</option>
+                  <option value="moderate">До помірного</option>
+                  <option value="high">Будь-яке вказане</option>
+                </select></label
+              ><label
+                >Максимальна вага, кг<input
+                  type="number"
+                  name="maxLift"
+                  min="0"
+                  max="50"
+                  step="0.5"
+                  placeholder="Без обмежень"></label
+              ><label class="check full"
+                ><input type="checkbox" name="dayOnly"> Потрібні лише денні
+                зміни</label
+              >
+              <p class="full preference-hint">
+                Якщо задаси обмеження, пропозиції без відповідних даних не
+                потраплять до результатів.
+              </p>
+            </div>
+          </details>
+          <button class="button primary full">
             Знайти відповідні вакансії →
           </button>
           <p id="match-status" class="full" role="status"></p>

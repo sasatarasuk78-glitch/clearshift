@@ -1,3 +1,4 @@
+import { matchesWorkPreferences, validateWorkPreferences } from "./work.js";
 export const countries = {
   de: "Німеччина",
   nl: "Нідерланди",
@@ -55,10 +56,12 @@ export function filterJobs(jobs, f = {}) {
           j.maxMonths >= Number(f.duration))) &&
       (!f.noExperience || j.experience === 0) &&
       (!f.housing || j.housing !== null) &&
-      (!f.complete || completeness(j).known === 10),
+      (!f.complete || completeness(j).known === 10) &&
+      matchesWorkPreferences(j, f),
   );
 }
 export function matchJobs(jobs, p) {
+  validateWorkPreferences(p);
   const months = Number(p.months),
     experience = Number(p.experience),
     language = Number(p.language);
@@ -88,7 +91,8 @@ export function matchJobs(jobs, p) {
         (j.language === 0 ||
           !p.languageName ||
           j.languageName === p.languageName) &&
-        (!p.housing || j.housing !== null),
+        (!p.housing || j.housing !== null) &&
+        matchesWorkPreferences(j, p),
     )
     .map((j) => ({
       ...j,
@@ -96,6 +100,9 @@ export function matchJobs(jobs, p) {
         `Термін ${months} міс. відповідає умовам`,
         j.experience === 0 ? "Досвід не потрібен" : "Досвіду достатньо",
         "Рівень мови відповідає вимозі",
+        ...(p.maxEffort || String(p.maxLift ?? "").trim() !== "" || p.dayOnly
+          ? ["Побажання до робочого дня враховано"]
+          : []),
       ],
       matchScore: completeness(j).known + (j.housing !== null ? 2 : 0),
     }))

@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { workProfiles } from "./work-profiles.mjs";
 const list = [
   [
     "de",
@@ -229,9 +230,16 @@ fs.writeFileSync(
       minMonths: a[13],
       maxMonths: a[14],
       contract: i === 5 ? null : "Строковий трудовий договір (демонстрація)",
-      duties:
-        "Підготовка робочого місця, виконання завдань за інструкцією, дотримання правил безпеки.",
-      shift: i % 3 === 0 ? "Денні зміни" : "Позмінно, можливі нічні",
+      duties: workProfiles[i].duties,
+      work: Object.fromEntries(
+        Object.entries(workProfiles[i]).filter(([key]) => key !== "duties"),
+      ),
+      shift:
+        workProfiles[i].nights === false
+          ? "Денні зміни"
+          : workProfiles[i].nights === true
+            ? "Позмінно, є нічні"
+            : "Час змін потрібно уточнити",
       updated: "2026-12-02",
       demo: true,
       reviews: [
