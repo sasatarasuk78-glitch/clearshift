@@ -43,5 +43,5 @@ export const server = http
     });
   })
   .listen(port, "127.0.0.1", () =>
-    console.log(`НаЗміну: http://127.0.0.1:${port}`),
+    console.log(`ClearShift: http://127.0.0.1:${port}`),
   );

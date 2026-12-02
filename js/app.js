@@ -183,19 +183,19 @@ if ($("#country-grid"))
   $("#country-grid").innerHTML = Object.entries(sources)
     .map(
       ([k, [code, n]]) =>
-        `<a class="country-card" href="jobs.html?country=${k}"><span class="small-tag">РОБОТА ДО РОКУ</span><span class="country-mark">${code} ↗</span><h3>${n}</h3><p>Умови, витрати й питання до роботодавця</p></a>`,
+        `<a class="country-card" href="jobs.html?country=${k}"><span class="small-tag">РОБОТА ДО РОКУ</span><span class="country-mark" aria-hidden="true"><img src="assets/countries/${k}.svg" width="64" height="72" alt=""><span class="country-link-arrow">↗</span></span><h3>${n}</h3><p>Умови, витрати й питання до роботодавця</p></a>`,
     )
     .join("");
 if ($("#country-guides"))
   $("#country-guides").innerHTML = Object.entries(sources)
     .map(
       ([k, [code, n, s, url, t]]) =>
-        `<article class="panel"><span class="tag">${code}</span><h2>${n}</h2><p>${t}</p><p class="muted">Інформаційне джерело перевірено 02.12.2026. Актуальні правила дивись за посиланням; це не індивідуальна юридична консультація.</p><div class="actions"><a class="button primary" href="jobs.html?country=${k}">Вакансії ↗</a><a class="text-link" href="${url}" target="_blank" rel="noopener noreferrer">Офіційне джерело: ${s} ↗</a></div></article>`,
+        `<article class="panel country-guide"><img class="guide-emblem" src="assets/countries/${k}.svg" width="42" height="48" alt=""><h2>${n}</h2><p>${t}</p><p class="muted">Інформаційне джерело перевірено 02.12.2026. Актуальні правила дивись за посиланням; це не індивідуальна юридична консультація.</p><div class="actions"><a class="button primary" href="jobs.html?country=${k}">Вакансії ↗</a><a class="text-link" href="${url}" target="_blank" rel="noopener noreferrer">Офіційне джерело: ${s} ↗</a></div></article>`,
     )
     .join("");
 function detail(j) {
   const c = completeness(j);
-  document.title = `${j.title} — НаЗміну`;
+  document.title = `${j.title} — ClearShift`;
   $("#job-detail").innerHTML =
     `<header class="page-heading"><a class="text-link" href="jobs.html">← До каталогу</a><p class="eyebrow">${countries[j.country]} · ${e(j.city)}</p><h1>${e(j.title)}</h1><p>${e(j.company.replace(/ Demo$/, ""))} · Оновлено ${j.updated}. Компанія та відгуки вигадані.</p></header><div class="detail-layout"><div><section class="panel"><h2>Умови без дрібного шрифту</h2><dl class="terms">${[
       ["Ставка", eur(j.rate) + " брутто / год"],

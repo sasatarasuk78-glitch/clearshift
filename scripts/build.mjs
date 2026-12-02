@@ -16,8 +16,8 @@ for (const f of fs.readdirSync(".").filter((f) => f.endsWith(".html"))) {
   fs.writeFileSync(
     f,
     (await format(fs.readFileSync(f, "utf8"), { parser: "html" })).replace(
-      /\s\/>/g,
-      ">",
+      /<(meta|link|img|input|br|hr|area|base|col|embed|param|source|track|wbr)\b([^>]*?)\s\/>/g,
+      "<$1$2>",
     ),
   );
 }

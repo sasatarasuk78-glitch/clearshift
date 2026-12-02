@@ -1140,6 +1140,19 @@ summary:focus-visible {
 .brand-dot {
   display: none;
 }
+.brand-word {
+  line-height: 1;
+  letter-spacing: -1.15px;
+}
+.brand-word > span {
+  color: var(--accent);
+}
+.brand-icon svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+}
 nav {
   gap: 8px;
   font-size: 13px;
@@ -1509,9 +1522,50 @@ nav [aria-current] {
 }
 .country-card .country-mark {
   color: var(--accent);
-  font-size: 35px;
-  margin: 24px 0 22px;
-  letter-spacing: -1px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 81px;
+  margin: 18px 0;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.country-mark > img {
+  display: block;
+  width: 72px;
+  height: 81px;
+  margin-left: -9px;
+}
+.country-link-arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 19px;
+  transition: transform 0.18s;
+}
+.country-card:hover .country-link-arrow {
+  transform: translate(2px, -2px);
+  background: var(--accent-light);
+}
+.country-guide .guide-emblem {
+  width: 48px;
+  height: 54px;
+  margin-left: -5px;
+  margin-bottom: 20px;
+}
+.country-guide h2 {
+  font-size: 30px;
+}
+.hero-art .country-preview-icon img {
+  width: 25px;
+  height: 29px;
+  max-height: none;
+  border-radius: 0;
+  object-fit: contain;
 }
 .country-card h3 {
   font-size: 17px;
@@ -2100,8 +2154,18 @@ footer {
     letter-spacing: 0.65px;
   }
   .country-card .country-mark {
-    font-size: 30px;
-    margin: 20px 0;
+    min-height: 72px;
+    margin: 16px 0;
+  }
+  .country-mark > img {
+    width: 64px;
+    height: 72px;
+    margin-left: -8px;
+  }
+  .country-link-arrow {
+    width: 27px;
+    height: 27px;
+    font-size: 16px;
   }
   .country-card h3 {
     font-size: 16px;
