@@ -15,6 +15,7 @@ const $ = (s) => document.querySelector(s),
       : new Intl.NumberFormat("uk-UA", {
           style: "currency",
           currency: "EUR",
+          currencyDisplay: "narrowSymbol",
           maximumFractionDigits: 2,
         }).format(n);
 const read = (k, f) => {
@@ -62,17 +63,28 @@ document.addEventListener("keydown", (ev) => {
     $("#menu-button").setAttribute("aria-expanded", "false");
   }
 });
+function syncThemeButton() {
+  const dark = document.documentElement.classList.contains("dark");
+  const label = dark ? "Увімкнути світлу тему" : "Увімкнути темну тему";
+  const control = $("#theme-button");
+  control.setAttribute("aria-pressed", String(dark));
+  control.setAttribute("aria-label", label);
+  control.title = label;
+  control.innerHTML = dark
+    ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.7 14.1A8.7 8.7 0 0 1 9.9 3.3a8.8 8.8 0 1 0 10.8 10.8Z"/></svg>';
+  document.querySelector('meta[name="theme-color"]').content = dark
+    ? "#0c1220"
+    : "#f6f8fc";
+}
 $("#theme-button").onclick = () => {
-  const dark = document.documentElement.classList.toggle("tinted");
+  const dark = document.documentElement.classList.toggle("dark");
   try {
-    localStorage.setItem("nazmin-theme", dark ? "tinted" : "light");
+    localStorage.setItem("nazmin-theme", dark ? "dark" : "light");
   } catch {}
-  $("#theme-button").setAttribute("aria-pressed", String(dark));
+  syncThemeButton();
 };
-$("#theme-button").setAttribute(
-  "aria-pressed",
-  String(document.documentElement.classList.contains("tinted")),
-);
+syncThemeButton();
 const languages = ["Без мови / A0", "Базовий / A1", "A2", "B1+"];
 const names = {
   rate: "Ставка",
