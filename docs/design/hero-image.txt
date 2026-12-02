@@ -1,0 +1,11 @@
+ClearShift — hero illustration, approved by the user, 02.12.2026.
+
+Created with the built-in image-generation tool, then refined after the user requested a little more detail. Original: hero-opportunity-original.png. Website assets: assets/hero-opportunity.webp (1024 px), assets/hero-opportunity-640.webp (640 px).
+
+Initial prompt:
+Create one minimal abstract 3D hero illustration: a rounded cobalt-blue open doorway, a frosted light-blue door panel and three broad pale-blue steps, symbolising a clear next step and a new opportunity. Restrained cobalt, ice-blue and white palette, near-white blue background, soft shadows, central isolated object, generous breathing room. No people, photograph, realistic workplace, lettering, logos, UI or job-offer cards.
+
+Refinement prompt:
+Preserve the doorway, steps, palette and minimalist 3D style. Add a small matte-blue work bag to the lower left; a floating frosted-glass checkmark in an open square frame to the right; a subtle route line with two waypoints behind the doorway; a low pale-blue platform with grounded shadows. Keep the doorway dominant, the details secondary, and retain calm empty space. No words, numbers, flags, charts, screens or job-offer cards.
+
+The user approved the refined illustration before integration. It is conceptual artwork, not a photograph of actual workers or an employer. The dark-theme treatment is applied in CSS; the original is preserved.
