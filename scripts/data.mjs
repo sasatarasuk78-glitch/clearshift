@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { workProfiles } from "./work-profiles.mjs";
+import { reviewProfiles } from "./review-profiles.mjs";
 const list = [
   [
     "de",
@@ -242,28 +243,11 @@ fs.writeFileSync(
             : "Час змін потрібно уточнити",
       updated: "2026-12-02",
       demo: true,
-      reviews: [
-        {
-          name: "Приклад працівника А",
-          period: "3 місяці",
-          rating: 4,
-          promised: "Навчання на місці та зрозумілий графік.",
-          actual:
-            i % 2
-              ? "Житло було далі від роботи, ніж очікував. Вартість транспорту треба уточнювати."
-              : "Навчання відбулося, але темп роботи виявився вищим, ніж я уявляв.",
-          demo: true,
-        },
-        {
-          name: "Приклад працівника Б",
-          period: "6 місяців",
-          rating: 3,
-          promised: "Стабільні години й допомога координатора.",
-          actual:
-            "Варто письмово погодити години, порядок утримань і умови повернення депозиту. Частину деталей довелося перепитувати.",
-          demo: true,
-        },
-      ],
+      reviews: reviewProfiles[i].map((review) => ({
+        ...review,
+        period: `${review.months} ${review.months === 1 ? "місяць" : review.months < 5 ? "місяці" : "місяців"}`,
+        demo: true,
+      })),
     })),
     null,
     2,
