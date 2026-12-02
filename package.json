@@ -1,0 +1,1 @@
+{"name":"nazmin","version":"1.0.0","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"node --test tests/*.test.js","start":"node scripts/serve.mjs"},"devDependencies":{"tailwindcss":"3.4.17"}}
