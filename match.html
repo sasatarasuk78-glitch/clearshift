@@ -1,1 +1,229 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="НаЗміну — прозорий підбір тимчасової роботи у Німеччині, Нідерландах, Бельгії та Австрії. Навчальний прототип."><meta property="og:title" content="НаЗміну — Підбір"><meta property="og:description" content="Оплата, житло, відгуки та невідомі умови — окремо й відкрито."><meta property="og:type" content="website"><meta name="theme-color" content="#165840"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><title>Підбір — НаЗміну</title><script src="js/theme.js"></script><link rel="stylesheet" href="css/tailwind.css"><link rel="stylesheet" href="css/style.css"><script type="module" src="js/app.js"></script></head><body data-page="match"><a href="#main" class="skip">До основного вмісту</a><div class="demo-bar">Навчальний прототип · вакансії, компанії та відгуки вигадані <a href="trust.html">Як читати дані ↗</a></div><header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="НаЗміну — головна"><span class="brand-icon">↗</span>НаЗміну<span class="brand-dot">.</span></a><button id="menu-button" class="icon-button mobile-only" aria-expanded="false" aria-controls="navigation" type="button">Меню ☰</button><nav id="navigation" aria-label="Головна навігація"><a href="jobs.html" >Вакансії</a><a href="countries.html" >Країни</a><a href="trust.html" >Прозорість</a><a href="saved.html" >Мій список</a></nav><div class="header-actions"><button id="theme-button" class="icon-button" aria-label="Перемкнути тему" type="button">◐</button><a class="button small primary" href="match.html">Підібрати роботу ↗</a></div></div></header><main id="main" class="container" tabindex="-1"><header class="page-heading"><p class="eyebrow">Персональний підбір</p><h1>Знайди роботу під свій ритм</h1><p>Перевіряємо відповідність вимогам вакансій. Це не оцінка шансів працевлаштування.</p></header><div class="split grid grid-cols-1 gap-7 md:grid-cols-2"><form id="match-form" class="panel form-grid"><label>Бажана країна<select name="country"><option value="">Усі країни</option><option value="de">Німеччина</option><option value="nl">Нідерланди</option><option value="be">Бельгія</option><option value="at">Австрія</option></select></label><label>Термін у місяцях<input name="months" type="number" min="1" max="12" step="1" value="3" required></label><label>Досвід, місяців<input name="experience" type="number" min="0" max="120" step="1" value="0" required></label><label>Яку мову знаєш?<select name="languageName"><option value="none">Не знаю іноземних мов</option><option value="de">Німецьку</option><option value="en">Англійську</option></select></label><label>Рівень обраної мови<select name="language"><option value="0">Без знання / A0</option><option value="1">Базовий / A1</option><option value="2">Початковий / A2</option><option value="3">Середній / B1+</option></select></label><label class="check full"><input type="checkbox" name="housing"> Потрібна відома вартість житла</label><button class="button primary full">Знайти відповідні вакансії →</button><p id="match-status" class="full" role="status"></p></form><aside class="note-box"><span class="small-tag">ЯК ЦЕ ПРАЦЮЄ</span><h2>Пояснюємо кожен збіг.</h2><p>Спочатку відсіюємо невідповідні країни, терміни, досвід і рівень мови. Серед решти вище показуємо пропозиції з більш повними умовами.</p><p>Право на роботу перевіряється окремо за твоїм статусом. Громадянство саме по собі не замінює потрібні документи.</p></aside></div><section class="section"><h2 class="sr-only">Результати підбору</h2><div class="cards" id="job-list" aria-live="polite"><p>Завантажуємо каталог…</p></div></section><noscript><div class="note-box">Для каталогу, підбору й збереження увімкніть JavaScript. Сторінки прозорості та контакти доступні для читання.</div></noscript></main><footer><div class="container footer-grid"><div><a class="brand" href="index.html">НаЗміну.</a><p>Робота з відкритими умовами.<br>Вибір — із розумінням деталей.</p></div><div><h2>Знайти своє</h2><a href="jobs.html">Вакансії</a><a href="match.html">Персональний підбір</a><a href="compare.html">Порівняння</a></div><div><h2>Важливо знати</h2><a href="trust.html">Принципи прозорості</a><a href="countries.html">Країни та джерела</a><a href="contact.html">Зворотний зв’язок</a></div><div><h2>Твої дані</h2><p>Збережене й чернетки — лише в цьому браузері. Реєстрація не потрібна.</p></div></div><div class="container footer-bottom">© 2026 НаЗміну · Самостійна робота · Навчальний каталог, не агенція працевлаштування.</div></footer><div id="toast" role="status" class="toast" hidden></div><dialog id="review-dialog"><form id="review-form"><button type="button" class="dialog-close" aria-label="Закрити">×</button><p class="eyebrow">Локальна чернетка</p><h2>Розкажи про умови</h2><p>Не публікується та не надсилається. Не додавай персональних даних інших людей.</p><label>Що було обіцяно?<textarea name="promised" required minlength="10" maxlength="1500"></textarea></label><label>Що було насправді?<textarea name="actual" required minlength="10" maxlength="1500"></textarea></label><button class="button primary">Зберегти чернетку</button></form></dialog><script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script></body></html>
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="НаЗміну — прозорий підбір тимчасової роботи у Німеччині, Нідерландах, Бельгії та Австрії. Навчальний прототип."
+    />
+    <meta property="og:title" content="НаЗміну — Підбір" />
+    <meta
+      property="og:description"
+      content="Оплата, житло, відгуки та невідомі умови — окремо й відкрито."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:site_name" content="НаЗміну" />
+    <meta property="og:url" content="/match.html" />
+    <meta property="og:image" content="/assets/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="НаЗміну — знай умови, обирай свідомо"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#165840" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <title>Підбір — НаЗміну</title>
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/tailwind.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body
+    class="bg-[#f8f8f3] text-[#192723] dark:bg-[#15231e] dark:text-[#f2f5eb]"
+    data-page="match"
+  >
+    <a href="#main" class="skip">До основного вмісту</a>
+    <div class="demo-bar">
+      Навчальний прототип · вакансії, компанії та відгуки вигадані
+      <a href="trust.html">Як читати дані ↗</a>
+    </div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="НаЗміну — головна"
+          ><span class="brand-icon">↗</span>НаЗміну<span class="brand-dot"
+            >.</span
+          ></a
+        ><button
+          id="menu-button"
+          class="icon-button mobile-only"
+          aria-expanded="false"
+          aria-controls="navigation"
+          type="button"
+        >
+          Меню ☰
+        </button>
+        <nav id="navigation" aria-label="Головна навігація">
+          <a href="jobs.html">Вакансії</a><a href="countries.html">Країни</a
+          ><a href="trust.html">Прозорість</a
+          ><a href="saved.html">Мій список</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            id="theme-button"
+            class="icon-button"
+            aria-label="Перемкнути тему"
+            type="button"
+          >
+            ◐</button
+          ><a class="button small primary" href="match.html"
+            >Підібрати роботу ↗</a
+          >
+        </div>
+      </div>
+    </header>
+    <main id="main" class="container" tabindex="-1">
+      <header class="page-heading">
+        <p class="eyebrow">Персональний підбір</p>
+        <h1>Знайди роботу під свій ритм</h1>
+        <p>
+          Перевіряємо відповідність вимогам вакансій. Це не оцінка шансів
+          працевлаштування.
+        </p>
+      </header>
+      <div class="split grid grid-cols-1 gap-7 md:grid-cols-2">
+        <form id="match-form" class="panel form-grid">
+          <label
+            >Бажана країна<select name="country">
+              <option value="">Усі країни</option>
+              <option value="de">Німеччина</option>
+              <option value="nl">Нідерланди</option>
+              <option value="be">Бельгія</option>
+              <option value="at">Австрія</option>
+            </select></label
+          ><label
+            >Термін у місяцях<input
+              name="months"
+              type="number"
+              min="1"
+              max="12"
+              step="1"
+              value="3"
+              required /></label
+          ><label
+            >Досвід, місяців<input
+              name="experience"
+              type="number"
+              min="0"
+              max="120"
+              step="1"
+              value="0"
+              required /></label
+          ><label
+            >Яку мову знаєш?<select name="languageName">
+              <option value="none">Не знаю іноземних мов</option>
+              <option value="de">Німецьку</option>
+              <option value="en">Англійську</option>
+            </select></label
+          ><label
+            >Рівень обраної мови<select name="language">
+              <option value="0">Без знання / A0</option>
+              <option value="1">Базовий / A1</option>
+              <option value="2">Початковий / A2</option>
+              <option value="3">Середній / B1+</option>
+            </select></label
+          ><label class="check full"
+            ><input type="checkbox" name="housing" /> Потрібна відома вартість
+            житла</label
+          ><button class="button primary full">
+            Знайти відповідні вакансії →
+          </button>
+          <p id="match-status" class="full" role="status"></p>
+        </form>
+        <aside class="note-box">
+          <span class="small-tag">ЯК ЦЕ ПРАЦЮЄ</span>
+          <h2>Пояснюємо кожен збіг.</h2>
+          <p>
+            Спочатку відсіюємо невідповідні країни, терміни, досвід і рівень
+            мови. Серед решти вище показуємо пропозиції з більш повними умовами.
+          </p>
+          <p>
+            Право на роботу перевіряється окремо за твоїм статусом. Громадянство
+            саме по собі не замінює потрібні документи.
+          </p>
+        </aside>
+      </div>
+      <section class="section">
+        <h2 class="sr-only">Результати підбору</h2>
+        <div class="cards" id="job-list" aria-live="polite">
+          <p>Завантажуємо каталог…</p>
+        </div>
+      </section>
+      <noscript
+        ><div class="note-box">
+          Для каталогу, підбору й збереження увімкніть JavaScript. Сторінки
+          прозорості та контакти доступні для читання.
+        </div></noscript
+      >
+    </main>
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <a class="brand" href="index.html">НаЗміну.</a>
+          <p>
+            Робота з відкритими умовами.<br />Вибір — із розумінням деталей.
+          </p>
+        </div>
+        <div>
+          <h2>Знайти своє</h2>
+          <a href="jobs.html">Вакансії</a
+          ><a href="match.html">Персональний підбір</a
+          ><a href="compare.html">Порівняння</a>
+        </div>
+        <div>
+          <h2>Важливо знати</h2>
+          <a href="trust.html">Принципи прозорості</a
+          ><a href="countries.html">Країни та джерела</a
+          ><a href="contact.html">Зворотний зв’язок</a>
+        </div>
+        <div>
+          <h2>Твої дані</h2>
+          <p>
+            Збережене й чернетки — лише в цьому браузері. Реєстрація не
+            потрібна.
+          </p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        © 2026 НаЗміну · Самостійна робота · Навчальний каталог, не агенція
+        працевлаштування.
+      </div>
+    </footer>
+    <div id="toast" role="status" class="toast" hidden></div>
+    <dialog id="review-dialog">
+      <form id="review-form">
+        <button type="button" class="dialog-close" aria-label="Закрити">
+          ×
+        </button>
+        <p class="eyebrow">Локальна чернетка</p>
+        <h2>Розкажи про умови</h2>
+        <p>
+          Не публікується та не надсилається. Не додавай персональних даних
+          інших людей.
+        </p>
+        <label
+          >Що було обіцяно?<textarea
+            name="promised"
+            required
+            minlength="10"
+            maxlength="1500"
+          ></textarea></label
+        ><label
+          >Що було насправді?<textarea
+            name="actual"
+            required
+            minlength="10"
+            maxlength="1500"
+          ></textarea></label
+        ><button class="button primary">Зберегти чернетку</button>
+      </form>
+    </dialog>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"
+    ></script>
+  </body>
+</html>
