@@ -1,4 +1,4 @@
 try {
-  if (localStorage.getItem("nazmin-theme") === "dark")
-    document.documentElement.classList.add("dark");
+  if (["dark", "tinted"].includes(localStorage.getItem("nazmin-theme")))
+    document.documentElement.classList.add("tinted");
 } catch {}

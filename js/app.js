@@ -63,15 +63,15 @@ document.addEventListener("keydown", (ev) => {
   }
 });
 $("#theme-button").onclick = () => {
-  const dark = document.documentElement.classList.toggle("dark");
+  const dark = document.documentElement.classList.toggle("tinted");
   try {
-    localStorage.setItem("nazmin-theme", dark ? "dark" : "light");
+    localStorage.setItem("nazmin-theme", dark ? "tinted" : "light");
   } catch {}
   $("#theme-button").setAttribute("aria-pressed", String(dark));
 };
 $("#theme-button").setAttribute(
   "aria-pressed",
-  String(document.documentElement.classList.contains("dark")),
+  String(document.documentElement.classList.contains("tinted")),
 );
 const languages = ["Без мови / A0", "Базовий / A1", "A2", "B1+"];
 const names = {
@@ -88,15 +88,14 @@ const names = {
 };
 function card(j) {
   const c = completeness(j);
-  return `<article class="job-card"><div class="card-top"><span class="tag">${countries[j.country]} · ${e(j.city)}</span><span class="small-tag">ДЕМО</span></div><p class="muted">${sectors[j.sector]}</p><h3><a href="job.html?id=${j.id}">${e(j.title)}</a></h3><span class="muted">${e(j.company)}</span><p class="price">${eur(j.rate)} <small>брутто / год</small></p><div class="facts"><span>Години на тиждень <strong>${j.hours ?? "Уточнити"}</strong></span><span>Житло / місяць <strong>${eur(j.housing)}</strong></span><span>Досвід <strong>${j.experience === 0 ? "Не потрібен" : j.experience + " міс."}</strong></span><span>Термін <strong>${j.minMonths}–${j.maxMonths} міс.</strong></span></div>${j.matchReasons ? `<p class="success muted">${j.matchReasons.map(e).join("<br>")}</p>` : ""}<div class="completeness">Заповнено ${c.known} із ${c.total} основних умов <div class="meter"><i style="width:${c.known * 10}%"></i></div></div><a class="button secondary" href="job.html?id=${j.id}">Розібрати умови ↗</a><div class="card-buttons"><button data-save="${j.id}" aria-pressed="${!!saved[j.id]}">${saved[j.id] ? "✓ Збережено" : "＋ Зберегти"}</button><button data-compare="${j.id}" aria-pressed="${compare.includes(j.id)}">${compare.includes(j.id) ? "✓ У порівнянні" : "⇄ Порівняти"}</button></div>${page === "saved" ? `<div class="saved-meta"><label>Етап<select data-status="${j.id}">${["Розглядаю", "Уточнюю умови", "Зв’язався", "Відмовився"].map((x) => `<option ${saved[j.id]?.status === x ? "selected" : ""}>${x}</option>`).join("")}</select></label><label>Мої нотатки<textarea maxlength="1000" data-note="${j.id}">${e(saved[j.id]?.note || "")}</textarea></label></div>` : ""}</article>`;
+  return `<article class="job-card"><div class="card-top"><span class="tag">${countries[j.country]} · ${e(j.city)}</span></div><p class="muted">${sectors[j.sector]}</p><h3><a href="job.html?id=${j.id}">${e(j.title)}</a></h3><span class="muted">${e(j.company.replace(/ Demo$/, ""))}</span><p class="price">${eur(j.rate)} <small>брутто / год</small></p><div class="facts"><span>Години на тиждень <strong>${j.hours ?? "Уточнити"}</strong></span><span>Житло / місяць <strong>${eur(j.housing)}</strong></span><span>Досвід <strong>${j.experience === 0 ? "Не потрібен" : j.experience + " міс."}</strong></span><span>Термін <strong>${j.minMonths}–${j.maxMonths} міс.</strong></span></div>${j.matchReasons ? `<p class="success muted">${j.matchReasons.map(e).join("<br>")}</p>` : ""}<div class="completeness">Заповнено ${c.known} із ${c.total} основних умов <div class="meter"><i style="width:${c.known * 10}%"></i></div></div><a class="button secondary" href="job.html?id=${j.id}">Розібрати умови ↗</a><div class="card-buttons"><button data-save="${j.id}" aria-pressed="${!!saved[j.id]}">${saved[j.id] ? "✓ Збережено" : "＋ Зберегти"}</button><button data-compare="${j.id}" aria-pressed="${compare.includes(j.id)}">${compare.includes(j.id) ? "✓ У порівнянні" : "⇄ Порівняти"}</button></div>${page === "saved" ? `<div class="saved-meta"><label>Етап<select data-status="${j.id}">${["Розглядаю", "Уточнюю умови", "Зв’язався", "Відмовився"].map((x) => `<option ${saved[j.id]?.status === x ? "selected" : ""}>${x}</option>`).join("")}</select></label><label>Мої нотатки<textarea maxlength="1000" data-note="${j.id}">${e(saved[j.id]?.note || "")}</textarea></label></div>` : ""}</article>`;
 }
 function render(list) {
   $("#job-list").innerHTML = list.length
     ? list.map(card).join("")
     : '<div class="empty"><h3>Відповідних варіантів немає</h3><p>Спробуй іншу країну або зміни параметри. Вимоги вакансій не приховуються.</p><a class="text-link" href="jobs.html">Повернутися до каталогу ↗</a></div>';
   if ($("#results-count"))
-    $("#results-count").textContent =
-      `Знайдено: ${list.length} · усі вакансії навчальні`;
+    $("#results-count").textContent = `Знайдено вакансій: ${list.length}`;
 }
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-save],[data-compare]");
@@ -186,7 +185,7 @@ function detail(j) {
   const c = completeness(j);
   document.title = `${j.title} — НаЗміну`;
   $("#job-detail").innerHTML =
-    `<header class="page-heading"><a class="text-link" href="jobs.html">← До каталогу</a><p class="eyebrow">${countries[j.country]} · ${e(j.city)} · Навчальна вакансія</p><h1>${e(j.title)}</h1><p>${e(j.company)} · Оновлено ${j.updated}. Компанія та відгуки вигадані.</p></header><div class="detail-layout"><div><section class="panel"><h2>Умови без дрібного шрифту</h2><dl class="terms">${[
+    `<header class="page-heading"><a class="text-link" href="jobs.html">← До каталогу</a><p class="eyebrow">${countries[j.country]} · ${e(j.city)}</p><h1>${e(j.title)}</h1><p>${e(j.company.replace(/ Demo$/, ""))} · Оновлено ${j.updated}. Компанія та відгуки вигадані.</p></header><div class="detail-layout"><div><section class="panel"><h2>Умови без дрібного шрифту</h2><dl class="terms">${[
       ["Ставка", eur(j.rate) + " брутто / год"],
       ["Години на тиждень", j.hours ?? "Потрібно уточнити"],
       ["Житло на місяць", eur(j.housing)],
@@ -207,7 +206,7 @@ function detail(j) {
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${e(v)}</dd></div>`)
       .join(
         "",
-      )}</dl><p class="muted">Ставка брутто — до податків. Години та витрати в цьому прикладі не є гарантією реального доходу.</p><h3>Обов’язки</h3><p>${e(j.duties)}</p><p>${e(j.shift)}</p></section><section class="panel"><h2>Що потрібно уточнити</h2><p>${c.missing.length ? "Немає даних: " + c.missing.map((x) => names[x]).join(", ") + "." : "Основні поля заповнено. Це не означає перевірку їх правдивості."}</p><ul><li>Скільки людей у кімнаті та яка адреса житла?</li><li>Що входить у ставку, які доплати й утримання?</li><li>Чи гарантовані години та як повертається депозит?</li></ul><button class="button secondary" data-review="report">Повідомити про розбіжність</button></section><section class="panel"><p class="eyebrow">Обіцяли / було насправді</p><h2>Приклади досвіду працівників</h2><p class="warning">Обидва відгуки вигадані для демонстрації. Реальні працівники їх не залишали.</p><div class="swiper" id="reviews"><div class="swiper-wrapper">${j.reviews.map((r) => `<article class="swiper-slide review"><span class="small-tag">ДЕМО · ${e(r.period)}</span><h3>${e(r.name)} · ${r.rating}/5</h3><p><strong>Обіцяли:</strong> ${e(r.promised)}</p><p><strong>Насправді:</strong> ${e(r.actual)}</p></article>`).join("")}</div></div><div class="review-controls"><button id="review-prev" aria-label="Попередній приклад відгуку">←</button><button id="review-next" aria-label="Наступний приклад відгуку">→</button></div><button class="button secondary" data-review="review">Додати свою чернетку</button><div id="local-drafts"></div></section></div><aside><section class="panel"><p class="eyebrow">Основні умови</p><h2>${eur(j.rate)}<small class="muted"> / год брутто</small></h2><p>Заповнено ${c.known}/10 полів. Роботодавець не перевірявся.</p><div class="card-buttons"><button data-save="${j.id}" aria-pressed="${!!saved[j.id]}">${saved[j.id] ? "✓ Збережено" : "＋ Зберегти"}</button><button data-compare="${j.id}" aria-pressed="${compare.includes(j.id)}">⇄ Порівняти</button></div><p class="muted">Контакти компанії відсутні: це демонстраційна вакансія, подати заявку неможливо.</p></section><section class="panel"><h2>Що залишиться після витрат?</h2><p class="muted">Введи підтверджений дохід нетто. Брутто автоматично не конвертуємо. Депозит, якщо він не повертається, додай до разових витрат.</p><form id="estimate-form">${[
+      )}</dl><p class="muted">Ставка брутто — до податків. Години та витрати в цьому прикладі не є гарантією реального доходу.</p><h3>Обов’язки</h3><p>${e(j.duties)}</p><p>${e(j.shift)}</p></section><section class="panel"><h2>Що потрібно уточнити</h2><p>${c.missing.length ? "Немає даних: " + c.missing.map((x) => names[x]).join(", ") + "." : "Основні поля заповнено. Це не означає перевірку їх правдивості."}</p><ul><li>Скільки людей у кімнаті та яка адреса житла?</li><li>Що входить у ставку, які доплати й утримання?</li><li>Чи гарантовані години та як повертається депозит?</li></ul><button class="button secondary" data-review="report">Повідомити про розбіжність</button></section><section class="panel"><p class="eyebrow">Обіцяли / було насправді</p><h2>Приклади досвіду працівників</h2><p class="warning">Обидва відгуки вигадані для демонстрації. Реальні працівники їх не залишали.</p><div class="swiper" id="reviews"><div class="swiper-wrapper">${j.reviews.map((r) => `<article class="swiper-slide review"><span class="small-tag">${e(r.period)}</span><h3>${e(r.name)} · ${r.rating}/5</h3><p><strong>Обіцяли:</strong> ${e(r.promised)}</p><p><strong>Насправді:</strong> ${e(r.actual)}</p></article>`).join("")}</div></div><div class="review-controls"><button id="review-prev" aria-label="Попередній приклад відгуку">←</button><button id="review-next" aria-label="Наступний приклад відгуку">→</button></div><button class="button secondary" data-review="review">Додати свою чернетку</button><div id="local-drafts"></div></section></div><aside><section class="panel"><p class="eyebrow">Основні умови</p><h2>${eur(j.rate)}<small class="muted"> / год брутто</small></h2><p>Заповнено ${c.known}/10 полів. Роботодавець не перевірявся.</p><div class="card-buttons"><button data-save="${j.id}" aria-pressed="${!!saved[j.id]}">${saved[j.id] ? "✓ Збережено" : "＋ Зберегти"}</button><button data-compare="${j.id}" aria-pressed="${compare.includes(j.id)}">⇄ Порівняти</button></div><p class="muted">Контакти компанії відсутні: це демонстраційна вакансія, подати заявку неможливо.</p></section><section class="panel"><h2>Що залишиться після витрат?</h2><p class="muted">Введи підтверджений дохід нетто. Брутто автоматично не конвертуємо. Депозит, якщо він не повертається, додай до разових витрат.</p><form id="estimate-form">${[
       ["net", "Дохід нетто на місяць, €", ""],
       ["housing", "Житло на місяць, €", j.housing],
       ["transport", "Транспорт на місяць, €", j.transport],
@@ -305,7 +304,7 @@ function renderCompare() {
     .map((id) => jobs.find((j) => j.id === id))
     .filter(Boolean);
   $("#comparison").innerHTML = list.length
-    ? `<div class="table-scroll"><table><caption class="muted">Навчальні дані · усі ставки брутто</caption><thead><tr><th scope="col">Умова</th>${list.map((j) => `<th scope="col"><a href="job.html?id=${j.id}">${e(j.title)}</a><p>${e(j.city)}</p><button class="button secondary small" data-remove="${j.id}">Прибрати</button></th>`).join("")}</tr></thead><tbody>${[
+    ? `<div class="table-scroll"><table><caption class="muted">Порівняння умов · усі ставки брутто</caption><thead><tr><th scope="col">Умова</th>${list.map((j) => `<th scope="col"><a href="job.html?id=${j.id}">${e(j.title)}</a><p>${e(j.city)}</p><button class="button secondary small" data-remove="${j.id}">Прибрати</button></th>`).join("")}</tr></thead><tbody>${[
         ["Країна", (j) => countries[j.country]],
         ["Ставка брутто / год", (j) => eur(j.rate)],
         ["Години на тиждень", (j) => j.hours ?? "Потрібно уточнити"],
