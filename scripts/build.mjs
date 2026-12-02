@@ -4,9 +4,7 @@ import { spawnSync } from "node:child_process";
 import { format } from "prettier";
 import "./data.mjs";
 import "./pages.mjs";
-const local = "node_modules/tailwindcss/lib/cli.js",
-  fallback = "../../work/lr12-tools/node_modules/tailwindcss/lib/cli.js";
-const cli = fs.existsSync(local) ? local : fallback;
+const cli = "node_modules/tailwindcss/lib/cli.js";
 const r = spawnSync(
   process.execPath,
   [cli, "-i", "css/input.css", "-o", "css/tailwind.css", "--minify"],
@@ -17,7 +15,10 @@ fs.mkdirSync("dist", { recursive: true });
 for (const f of fs.readdirSync(".").filter((f) => f.endsWith(".html"))) {
   fs.writeFileSync(
     f,
-    await format(fs.readFileSync(f, "utf8"), { parser: "html" }),
+    (await format(fs.readFileSync(f, "utf8"), { parser: "html" })).replace(
+      /\s\/>/g,
+      ">",
+    ),
   );
 }
 for (const f of fs.readdirSync(".").filter((f) => f.endsWith(".html")))
